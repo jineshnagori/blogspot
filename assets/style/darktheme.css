@@ -131,6 +131,8 @@ body {
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-normal);
   line-height: 1.6;
+  padding-top: 100px; /* Increased for floating navbar with top margin */
+  overflow-x: hidden;
   transition: background 0.4s, color 0.4s;
 }
 
@@ -161,6 +163,7 @@ a:hover {
 .hero-section {
     padding: 120px 0;
     background: linear-gradient(rgb(0 0 0 / 70%), rgb(0 0 0 / 70%)), url('../img/hero-blog.jpg') no-repeat center center/cover;
+    margin-top: -30px; /* Compensate for increased body padding */
 }
 
 /* Article Card */
@@ -185,7 +188,27 @@ a:hover {
 }
 
 .btn-theme {
+  background: transparent !important;
+  border: none !important;
   color: var(--light-color);
+  padding: 0.5rem;
+  border-radius: var(--radius-md);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-theme:hover {
+  color: var(--primary-color);
+  transform: scale(1.1);
+  background: transparent !important;
+}
+
+.btn-theme:focus {
+  outline: none;
+  box-shadow: none !important;
+  background: transparent !important;
 }
 
 .btn-theme #sun {
@@ -596,4 +619,73 @@ a:hover {
     .blog-container p {
         margin-bottom: var(--space-sm);
     }
+}
+
+/* Dark Mode Form Controls - Search Input */
+.form-control {
+  background-color: var(--glass-bg-secondary) !important;
+  backdrop-filter: blur(var(--blur-md));
+  border: 1px solid var(--glass-border-light) !important;
+  color: var(--light-color) !important;
+  transition: all 0.3s ease;
+}
+
+.form-control::placeholder {
+  color: rgba(241, 245, 249, 0.6) !important;
+}
+
+.form-control:focus {
+  background-color: var(--glass-bg-primary) !important;
+  border-color: var(--primary-color) !important;
+  color: var(--light-color) !important;
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.2) !important;
+}
+
+/* Dark Mode Button Styles - High Contrast */
+.btn-light {
+  background-color: var(--light-color) !important;
+  color: var(--dark-color) !important;
+  border: 2px solid var(--light-color) !important;
+  font-weight: var(--font-weight-semibold);
+  transition: all 0.3s ease;
+}
+
+.btn-light:hover {
+  background-color: var(--primary-color) !important;
+  color: var(--light-color) !important;
+  border-color: var(--primary-color) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(129, 140, 248, 0.4);
+}
+
+.btn-primary {
+  background-color: var(--primary-color) !important;
+  color: var(--light-color) !important;
+  border: 2px solid var(--primary-color) !important;
+  font-weight: var(--font-weight-semibold);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover) !important;
+  color: var(--light-color) !important;
+  border-color: var(--primary-hover) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(165, 180, 252, 0.4);
+}
+
+.btn-outline-primary {
+  background-color: transparent !important;
+  color: var(--primary-color) !important;
+  border: 2px solid var(--primary-color) !important;
+  font-weight: var(--font-weight-medium);
+  transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--primary-color) !important;
+  color: var(--light-color) !important;
+  border-color: var(--primary-color) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(129, 140, 248, 0.4);
 }
